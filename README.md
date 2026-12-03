@@ -1,33 +1,19 @@
-# 2000fuses
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?type=hero&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;title=2000fuses&amp;tagline=yoyoyoyoyo&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?type=hero&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;title=2000fuses&amp;tagline=yoyoyoyoyo&amp;scheme=light" alt="2000fuses" width="100%" /></picture></p>
 
-Embedded systems coursework and competition code for an Arduino Mega based two-motor robot.
+<p align="center"><a href="https://github.com/Arsham1ho/2000fuses/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?type=stats&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?type=stats&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;scheme=light" alt="Stats" width="100%" /></picture></a></p>
 
-The repository is organised by lab session, ending with the code used in the final
-line/distance competition (best recorded result: **4.3 cm**).
+<p align="center"><a href="https://github.com/Arsham1ho/2000fuses/issues/new"><picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=button&amp;label=Report+a+bug&amp;primary=1&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=button&amp;label=Report+a+bug&amp;primary=1&amp;scheme=light" alt="Report a bug" height="44" /></picture></a></p>
 
-## Contents
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=panel&amp;label=About&amp;mode=text&amp;items=yoyoyoyoyo&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=panel&amp;label=About&amp;mode=text&amp;items=yoyoyoyoyo&amp;scheme=light" alt="About" width="100%" /></picture>
 
-| Path | Description |
-| --- | --- |
-| `lab-august-31/week36/` | Week 36 lab — first sketches |
-| `lab-september-7/week37/` | Week 37 lab |
-| `lab-september-21/joystick/` | Reading a 2-axis analog joystick and driving the motors |
-| `lab-september-21/encoder_isr/` | Wheel encoders handled with pin-change interrupts |
-| `Week40/Week40.ino` | Final competition sketch (joystick + encoders + LCD) |
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=quickstart&amp;cmd=pnpm+install%7C%7Cpnpm+dev&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=quickstart&amp;cmd=pnpm+install%7C%7Cpnpm+dev&amp;scheme=light" alt="Getting started" width="100%" /></picture>
 
-## Hardware
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?type=languages&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?type=languages&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;scheme=light" alt="Languages" width="100%" /></picture></p>
 
-- Arduino Mega 2560
-- 16x2 character LCD in 4-bit mode (`LiquidCrystal`), pins `rs=37, en=36, d4..d7=35..32`
-- Analog joystick on `A8` / `A9` with the click on digital pin `19`
-  (note: the X and Y pins are deliberately swapped for ergonomics)
-- Two DC motors via a dual H-bridge — direction on pins `7` / `8`, PWM on `9` / `10`
-- Two wheel encoders on interrupt pins `2` and `3`
+<p align="center"><a href="https://github.com/Arsham1ho/2000fuses/graphs/contributors"><picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?type=contributors&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?type=contributors&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;scheme=light" alt="Contributors" width="100%" /></picture></a></p>
 
-Pin assignments differ between labs; check the `const int` block at the top of each sketch.
+<a href="https://github.com/Arsham1ho/2000fuses/issues/new"><picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=panel&amp;label=Contributing&amp;mode=text&amp;items=Pull+requests+are+welcome.+For+larger+changes%2C+open+an+issue+first+to+talk+it+through.&amp;right=Open+an+issue&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=panel&amp;label=Contributing&amp;mode=text&amp;items=Pull+requests+are+welcome.+For+larger+changes%2C+open+an+issue+first+to+talk+it+through.&amp;right=Open+an+issue&amp;scheme=light" alt="Contributing" width="100%" /></picture></a>
 
-## Building
+<a href="https://github.com/Arsham1ho/2000fuses/blob/HEAD/LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=panel&amp;label=License&amp;mode=text&amp;items=MIT+%C2%A9+Arsham1ho&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=panel&amp;label=License&amp;mode=text&amp;items=MIT+%C2%A9+Arsham1ho&amp;scheme=light" alt="License" width="100%" /></picture></a>
 
-Open the `.ino` file for the session you want in the Arduino IDE, select
-**Arduino Mega 2560** as the board, and upload. The only external dependency is
-`LiquidCrystal`, which ships with the IDE.
+<p align="right"><sub>Made with <a href="https://prettygit.com">PrettyGit</a></sub></p>
