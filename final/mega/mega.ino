@@ -35,7 +35,6 @@ volatile bool buttonPressed = false;
 unsigned long lastButton = 0;
 
 int heading = 0;
-int offset = 0;
 bool compassOk = false;
 
 int speedPercent = 50;
@@ -110,15 +109,15 @@ int readRawCompass() {
 }
 
 void calibrateCompass() {
-  int raw = readRawCompass();
-  compassOk = raw >= 0;
-  if (compassOk) offset = 0 - raw;
+  // Only checks the compass is connected. Heading stays the real compass
+  // bearing, so 0 = magnetic north (an offset here made "north" = boot direction).
+  compassOk = readRawCompass() >= 0;
 }
 
 void readCompass() {
   int raw = readRawCompass();
   compassOk = raw >= 0;
-  if (compassOk) heading = fixHeading(raw + offset);
+  if (compassOk) heading = raw;
 }
 
 int fixHeading(int h) {
