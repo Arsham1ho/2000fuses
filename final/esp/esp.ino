@@ -83,6 +83,6 @@ void handleSpeed() {
 }
 
 void handlePing() {
-  Serial.println("Ping"); // ERROR handling
+  Serial.println("Ping");
   server.send(200);
 }

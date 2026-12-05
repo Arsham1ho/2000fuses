@@ -18,9 +18,13 @@ const int encR = 3;
 #define MOTOR_L_PWM 9
 #define MOTOR_R_PWM 10
 
-const float PULSES_PER_CM = 10.0;
+const float PULSES_PER_CM = 13.3;
 const int TURN_PWM = 80;
 const int TOLERANCE = 4;
+const int COMPASS_MOUNT_OFFSET = 0; // compass is mounted backwards on the car; set 0 if it reads right
+// Fine-tune: point the car at real north, read the LCD heading (e.g. 350), set this to 360 - that (e.g. 10).
+const int COMPASS_TRIM = 0;
+const int TURN_SLOW_PWM = 55;          // speed for the last 20 degrees, so the car doesn't coast past
 const int DEADZONE = 40;
 const int MIN_SPEED = 20;
 const int MAX_SPEED = 100;
@@ -102,7 +106,6 @@ int readRawCompass() {
   Wire.beginTransmission(CMPS_ADDRESS);
   Wire.write(byte(0x01));
   if (Wire.endTransmission() != 0) return -1;
-
   Wire.requestFrom(CMPS_ADDRESS, 1);
   if (Wire.available() < 1) return -1;
   return map(Wire.read(), 0, 255, 0, 359);
@@ -117,7 +120,7 @@ void calibrateCompass() {
 void readCompass() {
   int raw = readRawCompass();
   compassOk = raw >= 0;
-  if (compassOk) heading = raw;
+  if (compassOk) heading = fixHeading(raw + COMPASS_MOUNT_OFFSET + COMPASS_TRIM);
 }
 
 int fixHeading(int h) {
@@ -206,10 +209,13 @@ void turnToHeading(int target) {
   while (compassOk && abs(headingError(target)) > TOLERANCE) {
     if (millis() - start > 8000) break;
 
-    if (headingError(target) > 0) {
-      setMotors(TURN_PWM, -TURN_PWM);
+    // error > 0 means target is clockwise, so spin right (left wheel back, right wheel forward on this car)
+    int err = headingError(target);
+    int pwm = abs(err) > 20 ? TURN_PWM : TURN_SLOW_PWM;
+    if (err > 0) {
+      setMotors(-pwm, pwm);
     } else {
-      setMotors(-TURN_PWM, TURN_PWM);
+      setMotors(pwm, -pwm);
     }
     readCompass();
     updateLcd(false);
