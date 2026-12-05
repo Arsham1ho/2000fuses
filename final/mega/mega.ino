@@ -71,7 +71,7 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(encR), isrR, RISING);
   attachInterrupt(digitalPinToInterrupt(joyButton), onButton, FALLING);
 
-  calibrateCompass();
+  compassOk = readRawCompass() >= 0;
   lastPing = millis();
 }
 
@@ -109,12 +109,6 @@ int readRawCompass() {
   Wire.requestFrom(CMPS_ADDRESS, 1);
   if (Wire.available() < 1) return -1;
   return map(Wire.read(), 0, 255, 0, 359);
-}
-
-void calibrateCompass() {
-  // Only checks the compass is connected. Heading stays the real compass
-  // bearing, so 0 = magnetic north (an offset here made "north" = boot direction).
-  compassOk = readRawCompass() >= 0;
 }
 
 void readCompass() {
