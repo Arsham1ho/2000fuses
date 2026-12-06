@@ -49,10 +49,12 @@ String errorMsg = "";
 unsigned long lastPing = 0;
 unsigned long lastLcd = 0;
 
+// Encoder interrupts count wheel pulses; the button interrupt marks a mode-switch request.
 void isrL() { pulsesL++; }
 void isrR() { pulsesR++; }
 void onButton() { buttonPressed = true; }
 
+// Encoder interrupts count wheel pulses; the button interrupt marks a mode-switch request.
 void setup() {
   Serial.begin(9600);
   Serial.setTimeout(50);
@@ -74,7 +76,7 @@ void setup() {
   compassOk = readRawCompass() >= 0;
   lastPing = millis();
 }
-
+// Dispatch joystick or ESP control and update the LCD display.
 void loop() {
   checkButton();
   readSerial();
@@ -87,7 +89,7 @@ void loop() {
 
   updateLcd(false);
 }
-
+// Switch between joystick and ESP control when the button is pressed.
 void checkButton() {
   if (!buttonPressed) return;
   buttonPressed = false;
@@ -101,7 +103,7 @@ void checkButton() {
   lcd.clear();
   updateLcd(true);
 }
-
+// Read one compass byte over I2C and convert it to a 0–359 degree heading.
 int readRawCompass() {
   Wire.beginTransmission(CMPS_ADDRESS);
   Wire.write(byte(0x01));
@@ -110,24 +112,26 @@ int readRawCompass() {
   if (Wire.available() < 1) return -1;
   return map(Wire.read(), 0, 255, 0, 359);
 }
-
+// Update the current compass heading and sensor availability status.
 void readCompass() {
   int raw = readRawCompass();
   compassOk = raw >= 0;
   if (compassOk) heading = fixHeading(raw + COMPASS_MOUNT_OFFSET + COMPASS_TRIM);
 }
-
+// Normalize a heading to the 0–359 degree range.
 int fixHeading(int h) {
   h = h % 360;
   if (h < 0) h += 360;
   return h;
 }
 
+// Convert a degree heading to a short compass direction label.
 const char* directionName(int h) {
   const char* names[] = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
   return names[((h + 22) % 360) / 45];
 }
 
+// Set each motor direction and PWM value, with values constrained to the safe range.
 void setMotors(int left, int right) {
   left = constrain(left, -255, 255);
   right = constrain(right, -255, 255);
@@ -137,12 +141,12 @@ void setMotors(int left, int right) {
   analogWrite(MOTOR_L_PWM, abs(left));
   analogWrite(MOTOR_R_PWM, abs(right));
 }
-
+// Stop both motors by setting their PWM outputs to zero.
 void stopMotors() {
   analogWrite(MOTOR_L_PWM, 0);
   analogWrite(MOTOR_R_PWM, 0);
 }
-
+// Convert joystick X/Y positions into differential motor control.
 void driveWithJoystick() {
   joyXValue = analogRead(joyX);
   joyYValue = analogRead(joyY);
@@ -157,11 +161,11 @@ void driveWithJoystick() {
 
   setMotors(forward + turn, forward - turn);
 }
-
+// Convert the configured speed percentage to an analog PWM value.
 int speedToPwm() {
   return map(speedPercent, 0, 100, 0, 255);
 }
-
+// Drive forward or backward for a specified distance using encoder feedback.
 void drive(int cm) {
   long target = (long)(abs(cm) * PULSES_PER_CM);
   int dir = cm >= 0 ? 1 : -1;
@@ -191,11 +195,12 @@ void drive(int cm) {
   stopMotors();
   delay(200);
 }
-
+// Calculate the shortest signed heading error toward a target heading.
 int headingError(int target) {
   return ((target - heading + 540) % 360) - 180;
 }
 
+// Rotate until the car reaches the target compass heading or times out.
 void turnToHeading(int target) {
   readCompass();
   unsigned long start = millis();
@@ -218,7 +223,7 @@ void turnToHeading(int target) {
   stopMotors();
   delay(200);
 }
-
+// Turn by a relative number of degrees in 90-degree or smaller steps.
 void turn(int degrees) {
   readCompass();
   if (!compassOk) return;
@@ -233,7 +238,7 @@ void turn(int degrees) {
     left -= step;
   }
 }
-
+// Turn toward the magnetic heading associated with a named cardinal direction.
 void findDirection(String dir) {
   dir.toLowerCase();
   if (dir == "north") turnToHeading(0);
@@ -241,7 +246,7 @@ void findDirection(String dir) {
   else if (dir == "south") turnToHeading(180);
   else if (dir == "west") turnToHeading(270);
 }
-
+// Parse ESP serial commands and dispatch movement, turn, find, or speed actions.
 void readSerial() {
   if (Serial.available() == 0) return;
 
@@ -274,7 +279,7 @@ void readSerial() {
 
   lastPing = millis();
 }
-
+// Stop motors and report an error if ESP heartbeat messages stop arriving.
 void checkHeartbeat() {
   if (millis() - lastPing > HEARTBEAT_TIMEOUT) {
     stopMotors(); 
@@ -283,13 +288,13 @@ void checkHeartbeat() {
     errorMsg = "";
   } 
 }
-
+// Pad, trim, and print text on one LCD row.
 void printLine(int row, String text) {
   while (text.length() < 20) text += " ";
   lcd.setCursor(0, row);
   lcd.print(text.substring(0, 20));
 }
-
+// Refresh compass, encoder, mode, and status information on the LCD.
 void updateLcd(bool force) {
   if (!force && millis() - lastLcd < 250) return;
   lastLcd = millis();
