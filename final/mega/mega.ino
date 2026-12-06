@@ -74,7 +74,7 @@ void setup() {
   attachInterrupt(digitalPinToInterrupt(joyButton), onButton, FALLING);
 
   compassOk = readRawCompass() >= 0;
-  lastPing = millis();
+  lastPing = millis(); // ERROR handling
 }
 // Dispatch joystick or ESP control and update the LCD display.
 void loop() {
@@ -99,7 +99,7 @@ void checkButton() {
   stopMotors();
   mode = (mode == JOYSTICK) ? ESP : JOYSTICK;
   errorMsg = "";
-  lastPing = millis();
+  lastPing = millis();  // ERROR handling
   lcd.clear();
   updateLcd(true);
 }
@@ -255,7 +255,7 @@ void readSerial() {
   int colon = cmd.indexOf(':');
 
   if (cmd == "Ping") {
-    lastPing = millis();
+    lastPing = millis();  // ERROR handling
     return;
   }
 
@@ -281,12 +281,12 @@ void readSerial() {
 }
 // Stop motors and report an error if ESP heartbeat messages stop arriving.
 void checkHeartbeat() {
-  if (millis() - lastPing > HEARTBEAT_TIMEOUT) {
-    stopMotors(); 
-    errorMsg = "ERR no heartbeat";
-  } else { 
-    errorMsg = "";
-  } 
+  if (millis() - lastPing > HEARTBEAT_TIMEOUT) {  // ERROR handling
+    stopMotors();  // ERROR handling
+    errorMsg = "ERR no heartbeat";  // ERROR handling
+  } else {  // ERROR handling
+    errorMsg = "";  // ERROR handling
+  }  // ERROR handling
 }
 // Pad, trim, and print text on one LCD row.
 void printLine(int row, String text) {
@@ -317,7 +317,7 @@ void updateLcd(bool force) {
   if (mode == JOYSTICK) {
     printLine(3, "X " + String(joyXValue) + " Y " + String(joyYValue));
   } else if (errorMsg.length() > 0) {
-    printLine(3, errorMsg);
+    printLine(3, errorMsg);  // ERROR handling
   } else {
     printLine(3, lastCmd + " " + String(speedPercent) + "%");
   }
