@@ -123,7 +123,7 @@ int fixHeading(int h) {
   return h;
 }
 
-String directionName(int h) {
+const char* directionName(int h) {
   const char* names[] = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
   return names[((h + 22) % 360) / 45];
 }
@@ -250,7 +250,7 @@ void readSerial() {
   int colon = cmd.indexOf(':');
 
   if (cmd == "Ping") {
-    lastPing = millis(); // ERROR handling
+    lastPing = millis();
     return;
   }
 
@@ -272,16 +272,16 @@ void readSerial() {
     if (s >= MIN_SPEED && s <= MAX_SPEED) speedPercent = s;
   }
 
-  lastPing = millis(); // ERROR handling
+  lastPing = millis();
 }
 
 void checkHeartbeat() {
-  if (millis() - lastPing > HEARTBEAT_TIMEOUT) { // ERROR handling
-    stopMotors(); // ERROR handling
-    errorMsg = "ERR no heartbeat"; // ERROR handling
-  } else { // ERROR handling
-    errorMsg = ""; // ERROR handling
-  } // ERROR handling
+  if (millis() - lastPing > HEARTBEAT_TIMEOUT) {
+    stopMotors(); 
+    errorMsg = "ERR no heartbeat";
+  } else { 
+    errorMsg = "";
+  } 
 }
 
 void printLine(int row, String text) {
@@ -312,7 +312,7 @@ void updateLcd(bool force) {
   if (mode == JOYSTICK) {
     printLine(3, "X " + String(joyXValue) + " Y " + String(joyYValue));
   } else if (errorMsg.length() > 0) {
-    printLine(3, errorMsg); // ERROR handling
+    printLine(3, errorMsg);
   } else {
     printLine(3, lastCmd + " " + String(speedPercent) + "%");
   }
