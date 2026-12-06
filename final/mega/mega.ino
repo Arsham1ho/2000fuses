@@ -28,7 +28,7 @@ const int TURN_SLOW_PWM = 55;          // speed for the last 20 degrees, so the 
 const int DEADZONE = 40;
 const int MIN_SPEED = 20;
 const int MAX_SPEED = 100;
-const unsigned long HEARTBEAT_TIMEOUT = 3000;
+const unsigned long HEARTBEAT_TIMEOUT = 3000; // ERROR handling
 
 enum Mode { JOYSTICK, ESP };
 Mode mode = JOYSTICK;
@@ -46,7 +46,7 @@ int joyXValue = 512;
 int joyYValue = 512;
 String lastCmd = "-";
 String errorMsg = "";
-unsigned long lastPing = 0;
+unsigned long lastPing = 0; // ERROR handling
 unsigned long lastLcd = 0;
 
 // Encoder interrupts count wheel pulses; the button interrupt marks a mode-switch request.
@@ -84,7 +84,7 @@ void loop() {
   if (mode == JOYSTICK) {
     driveWithJoystick();
   } else {
-    checkHeartbeat();
+    checkHeartbeat(); // ERROR handling
   }
 
   updateLcd(false);
@@ -254,10 +254,10 @@ void readSerial() {
   cmd.trim();
   int colon = cmd.indexOf(':');
 
-  if (cmd == "Ping") {
+  if (cmd == "Ping") { // ERROR handling
     lastPing = millis();  // ERROR handling
-    return;
-  }
+    return; // ERROR handling
+  } // ERROR handling
 
   if (colon < 0 || mode != ESP) return;
 
@@ -277,16 +277,16 @@ void readSerial() {
     if (s >= MIN_SPEED && s <= MAX_SPEED) speedPercent = s;
   }
 
-  lastPing = millis();
+  lastPing = millis(); // ERROR handling
 }
 // Stop motors and report an error if ESP heartbeat messages stop arriving.
 void checkHeartbeat() {
-  if (millis() - lastPing > HEARTBEAT_TIMEOUT) {  // ERROR handling
-    stopMotors();  // ERROR handling
-    errorMsg = "ERR no heartbeat";  // ERROR handling
-  } else {  // ERROR handling
-    errorMsg = "";  // ERROR handling
-  }  // ERROR handling
+  if (millis() - lastPing > HEARTBEAT_TIMEOUT) { // ERROR handling
+    stopMotors(); // ERROR handling
+    errorMsg = "ERR no heartbeat"; // ERROR handling
+  } else { // ERROR handling
+    errorMsg = ""; // ERROR handling
+  } // ERROR handling
 }
 // Pad, trim, and print text on one LCD row.
 void printLine(int row, String text) {
