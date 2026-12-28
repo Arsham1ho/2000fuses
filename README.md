@@ -1,19 +1,63 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?type=hero&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;title=2000fuses&amp;tagline=yoyoyoyoyo&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?type=hero&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;title=2000fuses&amp;tagline=yoyoyoyoyo&amp;scheme=light" alt="2000fuses" width="100%" /></picture></p>
+# 2000fuses: Wi-Fi controlled robot car
 
-<p align="center"><a href="https://github.com/Arsham1ho/2000fuses/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?type=stats&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?type=stats&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;scheme=light" alt="Stats" width="100%" /></picture></a></p>
+A small two-motor car that you drive with a joystick or from a web page over Wi-Fi. Built by the 2000fuses team for the Embedded Projects 1 course at Tampere University of Applied Sciences (TAMK), autumn 2026.
 
-<p align="center"><a href="https://github.com/Arsham1ho/2000fuses/issues/new"><picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=button&amp;label=Report+a+bug&amp;primary=1&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=button&amp;label=Report+a+bug&amp;primary=1&amp;scheme=light" alt="Report a bug" height="44" /></picture></a></p>
+## What it does
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=panel&amp;label=About&amp;mode=text&amp;items=yoyoyoyoyo&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=panel&amp;label=About&amp;mode=text&amp;items=yoyoyoyoyo&amp;scheme=light" alt="About" width="100%" /></picture>
+- **Two modes.** Press the joystick button to switch between joystick and web control.
+- **Drives a set distance.** Wheel encoders count pulses through interrupts (13.3 pulses per cm, measured on the car) and keep the two wheels in step.
+- **Turns to a heading.** A compass gives the direction. The car slows down for the last 20 degrees so that it doesn't turn too far.
+- **Finds north, east, south or west** from a button on the web page.
+- **Shows its state** on a 20x4 LCD: mode, heading, distance per wheel, last command and errors.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=quickstart&amp;cmd=pnpm+install%7C%7Cpnpm+dev&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=quickstart&amp;cmd=pnpm+install%7C%7Cpnpm+dev&amp;scheme=light" alt="Getting started" width="100%" /></picture>
+## How it works
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?type=languages&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?type=languages&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;scheme=light" alt="Languages" width="100%" /></picture></p>
+The car runs two separate programs that talk over a serial link (UART, 9600 baud).
 
-<p align="center"><a href="https://github.com/Arsham1ho/2000fuses/graphs/contributors"><picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?type=contributors&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?type=contributors&amp;skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;scheme=light" alt="Contributors" width="100%" /></picture></a></p>
+```
+Browser --Wi-Fi/HTTP--> ESP8266 --UART--> Arduino Mega --> motors, LCD
+                                               ^
+                                    encoders, compass, joystick
+```
 
-<a href="https://github.com/Arsham1ho/2000fuses/issues/new"><picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=panel&amp;label=Contributing&amp;mode=text&amp;items=Pull+requests+are+welcome.+For+larger+changes%2C+open+an+issue+first+to+talk+it+through.&amp;right=Open+an+issue&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=panel&amp;label=Contributing&amp;mode=text&amp;items=Pull+requests+are+welcome.+For+larger+changes%2C+open+an+issue+first+to+talk+it+through.&amp;right=Open+an+issue&amp;scheme=light" alt="Contributing" width="100%" /></picture></a>
+| Part | Code | Job |
+|---|---|---|
+| ESP8266 | `final/esp` | Serves the web page and turns button presses into commands |
+| Arduino Mega 2560 | `final/mega` | Reads the sensors, drives the motors and updates the LCD |
 
-<a href="https://github.com/Arsham1ho/2000fuses/blob/HEAD/LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=panel&amp;label=License&amp;mode=text&amp;items=MIT+%C2%A9+Arsham1ho&amp;scheme=dark" /><img src="https://prettygit.com/api/repo-card?skin=pro-blueprint&amp;owner=Arsham1ho&amp;repo=2000fuses&amp;type=panel&amp;label=License&amp;mode=text&amp;items=MIT+%C2%A9+Arsham1ho&amp;scheme=light" alt="License" width="100%" /></picture></a>
+Commands are single text lines:
 
-<p align="right"><sub>Made with <a href="https://prettygit.com">PrettyGit</a></sub></p>
+| Command | Meaning |
+|---|---|
+| `Move:50` | Drive 50 cm forwards (negative is backwards) |
+| `Turn:90` | Turn 90 degrees from the current heading |
+| `find:North` | Turn to a compass direction |
+| `Speed:60` | Set the speed, 20 to 100 percent |
+| `Ping` | Heartbeat, sent every second by the web page |
+
+## Error handling
+
+- In web mode, if no command or ping arrives for 3 seconds, the Mega stops the motors and shows `ERR no heartbeat`.
+- A move stops after 10 seconds at most, and each turn step after 8 seconds.
+- If the compass doesn't answer, the car doesn't turn and the LCD shows `compass ?`.
+- Speed values outside 20 to 100 are rejected on the web page, the ESP8266 and the Mega.
+
+**Known limit:** the heartbeat is checked between commands, not during a move or a turn, so only the time limits apply while one is running.
+
+## Hardware
+
+Arduino Mega 2560, ESP8266 (NodeMCU v2), two DC motors with a driver, two wheel encoders, an I2C compass (address `0x60`), an analog joystick with a button, and a 20x4 character LCD. The pin numbers are at the top of `final/mega/mega.ino`.
+
+## Running it
+
+1. Open `final/mega/mega.ino` in the Arduino IDE and upload it to the Mega.
+2. Copy `final/esp/secrets.example.h` to `final/esp/secrets.h` and fill in your Wi-Fi name and password. Git ignores this file.
+3. Unplug the wire from Mega TX to ESP RX, connect the ESP8266 by USB and close the Serial Monitor.
+4. On a Mac with the Arduino IDE and the ESP8266 board package installed, run `final/esp/upload-esp.sh`. It uploads the program and the web page.
+5. Open the Serial Monitor at 9600 baud, read the IP address and open it in a browser on the same network.
+6. Reconnect the wire and press the joystick button to switch to web mode.
+
+## Folders
+
+- `final/`: the finished car
+- `Week*/` and `lab-*/`: weekly exercises that led to it
