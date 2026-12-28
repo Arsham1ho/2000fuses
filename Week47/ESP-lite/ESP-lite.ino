@@ -2,8 +2,8 @@
 #include <ESP8266WebServer.h>   // Library to create and manage a web server
 #include <FS.h>                 // Library for working with file systems (SPIFFS)
 
-const char* ssid = "Titenet-IoT";         // Wi-Fi network name (SSID)
-const char* password = "7kDtaphg";  // Wi-Fi network password
+const char* ssid = "your-wifi";         // Wi-Fi network name (SSID)
+const char* password = "your-password";  // Wi-Fi network password
 
 
 ESP8266WebServer server(80);    // Create an instance of the WebServer on port 80 (default HTTP port)
